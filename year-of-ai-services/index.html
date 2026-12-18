@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Services Wrapped</title>
+<script>document.documentElement.className+=" js"</script>
 <style>
   *{box-sizing:border-box}
   body{margin:0;background:#ffffff;color:#1f2328;font-family:-apple-system,"Segoe UI",system-ui,sans-serif;font-size:15px;line-height:1.6}
@@ -61,34 +62,33 @@
     .cover .big{font-size:48px}
   }
 
-  /* Looping animations. Each cycle is 8s: play in during the first 15%, hold, fade out at the end.
-     A negative delay shifts the phase, so staggers survive every loop and the slide is
-     fully visible on first paint. */
-  @keyframes rise{0%{opacity:0;transform:translateY(40px)}15%,92%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-12px)}}
-  @keyframes pop{0%{opacity:0;transform:scale(.5)}12%{opacity:1;transform:scale(1.08)}18%,92%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.96)}}
-  @keyframes grow{0%{transform:scaleY(0)}18%,92%{transform:scaleY(1)}100%{transform:scaleY(0)}}
-  @keyframes wipe{0%,12%{transform:scaleX(0)}28%,92%{transform:scaleX(1)}100%{transform:scaleX(0)}}
-  @keyframes slideup{0%{opacity:0;transform:translateX(-30px)}15%,92%{opacity:1;transform:none}100%{opacity:0}}
+  /* One-time animations. Each slide plays its entrance once, the first time it scrolls into view
+     (an IntersectionObserver adds .in). Elements stay visible afterwards. Without JavaScript
+     the .js class is never set, so nothing is hidden and the page is simply static. */
+  @keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+  @keyframes pop{0%{opacity:0;transform:scale(.5)}60%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+  @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  @keyframes wipe{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes slideup{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
   @keyframes glow{0%,100%{opacity:1}50%{opacity:.4}}
-  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 
   @media (prefers-reduced-motion:no-preference){
-    .slide > *{animation:rise 8s ease-out infinite;animation-delay:calc(var(--c,0) * .12s - 8s)}
-    .slide > *:nth-child(1){--c:0}
-    .slide > *:nth-child(2){--c:1}
-    .slide > *:nth-child(3){--c:2}
-    .slide > *:nth-child(4){--c:3}
-    .slide > *:nth-child(5){--c:4}
-    .slide > *:nth-child(6){--c:5}
-    .slide > .huge{animation-name:pop}
-    .slide .chart,.slide .days,.slide .grid3,.slide .chips,.slide .stack{animation:none;opacity:1}
-    .col i,.day i{animation:grow 8s cubic-bezier(.2,.8,.2,1) infinite;animation-delay:calc(var(--i,0) * .1s - 8s)}
-    .col.peak s{animation:glow 1.6s ease-in-out infinite}
-    .col.peak i{animation:grow 8s cubic-bezier(.2,.8,.2,1) infinite,glow 1.6s 1s ease-in-out infinite;animation-delay:calc(var(--i,0) * .1s - 8s),0s}
-    .card,.chip{animation:pop 8s ease-out infinite;animation-delay:calc(var(--i,0) * .15s - 8s)}
-    .stack > div{animation:slideup 8s ease-out infinite;animation-delay:calc(var(--i,0) * .2s - 8s)}
-    .strike:after{animation:wipe 8s ease-in-out infinite;animation-delay:-8s}
-    .cover .big{animation:rise 8s ease-out infinite,float 4s ease-in-out infinite;animation-delay:calc(1 * .12s - 8s),0s}
+    .js .slide > *{animation:rise .8s ease-out both paused;animation-delay:calc(var(--c,0) * .12s)}
+    .js .slide > *:nth-child(1){--c:0}
+    .js .slide > *:nth-child(2){--c:1}
+    .js .slide > *:nth-child(3){--c:2}
+    .js .slide > *:nth-child(4){--c:3}
+    .js .slide > *:nth-child(5){--c:4}
+    .js .slide > *:nth-child(6){--c:5}
+    .js .slide > .huge{animation-name:pop}
+    .js .slide .chart,.js .slide .days,.js .slide .grid3,.js .slide .chips,.js .slide .stack{animation:none;opacity:1}
+    .js .col i,.js .day i{animation:grow 1s cubic-bezier(.2,.8,.2,1) both paused;animation-delay:calc(var(--i,0) * .1s)}
+    .js .col.peak s{animation:glow 1.6s ease-in-out 2 paused}
+    .js .col.peak i{animation:grow 1s cubic-bezier(.2,.8,.2,1) both paused,glow 1.6s 1s ease-in-out 2 paused;animation-delay:calc(var(--i,0) * .1s),1s}
+    .js .card,.js .chip{animation:pop .7s ease-out both paused;animation-delay:calc(var(--i,0) * .15s)}
+    .js .stack > div{animation:slideup .7s ease-out both paused;animation-delay:calc(var(--i,0) * .2s)}
+    .js .strike:after{animation:wipe .9s ease-in-out both paused;animation-delay:.3s}
+    .js .slide.in *,.js .slide.in *:after{animation-play-state:running!important}
   }
 </style>
 </head>
@@ -251,6 +251,17 @@
 
   <footer>Made with IBM Bob &middot; Source: git history, CHANGELOG/ and the public GitHub API, 11 Oct 2025 to 18 Dec 2026</footer>
 </div>
+<script>
+/* Play each slide's entrance once, the first time it is mostly in view. */
+(function(){
+  var slides=document.querySelectorAll('.slide');
+  if(!('IntersectionObserver' in window)){slides.forEach(function(s){s.classList.add('in');});return;}
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.2});
+  slides.forEach(function(s){io.observe(s);});
+})();
+</script>
 <script>
 /* Opening celebration: a few fireworks, then confetti. Runs once, skips itself
    when the visitor prefers reduced motion, and removes its canvas when finished. */
