@@ -99,6 +99,24 @@
     <p class="lede">One year, one repo, one team. Here is what we built, when we built it, and how it was written down along the way.</p>
   </div>
 
+  <div class="slide purple">
+    <p class="eyebrow">Latest release</p>
+    <p class="huge">v0.5.0</p>
+    <p class="mid">Authentication, model management and forecasting arrive together.</p>
+    <div class="grid3">
+      <div class="card" style="--i:0"><h3>Auth</h3><div class="d">Service API authentication</div><p>Every service API asks for a bearer token issued by the catalog. Users and services each get their own.</p></div>
+      <div class="card" style="--i:1"><h3>Models</h3><div class="d">Model management</div><p>Deploy local models or register watsonx and remote vLLM models, through the API, UI and CLI.</p></div>
+      <div class="card" style="--i:2"><h3>Forecast</h3><div class="d">Forecast service</div><p>Trains time-series models on your data and serves predictions from them.</p></div>
+    </div>
+    <div class="chips">
+      <span class="chip inv" style="--i:3">Db2 for i connector</span>
+      <span class="chip inv" style="--i:4">Data source rules per service</span>
+      <span class="chip inv" style="--i:5">Service-recommended model profiles</span>
+      <span class="chip inv" style="--i:6">Secure worker communication</span>
+      <span class="chip inv" style="--i:7">New models</span>
+    </div>
+  </div>
+
   <div class="slide blue">
     <p class="eyebrow">01 &middot; The big one</p>
     <p class="huge">1,802</p>
@@ -149,7 +167,7 @@
   <div class="slide dark">
     <p class="eyebrow">04 &middot; Releases</p>
     <p class="big">From <span class="accent">zero</span> to<br>seven services.</p>
-    <p class="lede">Nine stable releases, from v0.1.0 in December 2025 to v0.5.0 in December 2026. These three changed the shape of the product, and v0.5.0 follows below:</p>
+    <p class="lede">Since v0.1.0 in December 2025, these three releases changed the shape of the product:</p>
     <div class="grid3">
       <div class="card" style="--i:0"><h3>v0.2.0</h3><div class="d">31 March 2026</div><p>OpenShift runtime, async digitization, summarization, multi-language Q&amp;A.</p></div>
       <div class="card" style="--i:1"><h3>v0.3.0</h3><div class="d">30 June 2026</div><p>The UI, conversational RAG, similarity search, HTTPS on Podman, PostgreSQL.</p></div>
@@ -164,13 +182,13 @@
       <span class="chip inv" style="--i:8">summarize</span>
       <span class="chip inv" style="--i:9">translate</span>
     </div>
-    <p class="small">Alphas and release candidates are left out.</p>
+    <p class="small">Alphas and release candidates are left out. v0.5.0, the latest, is at the top.</p>
   </div>
 
   <div class="slide dark">
     <p class="eyebrow">05 &middot; Reach</p>
     <p class="big">People <span class="accent">pulled it.</span></p>
-    <p class="lede">Downloads of release files, such as the <code>ai-services</code> CLI, across the stable releases, v0.1.0 to v0.4.1. v0.5.0 downloads are not counted yet.</p>
+    <p class="lede">Downloads of release files, such as the <code>ai-services</code> CLI, across the stable releases from v0.1.0 to v0.4.1. v0.5.0 is not counted yet.</p>
     <div class="stack">
       <div style="--i:0"><b>1,661</b><span>release file downloads</span></div>
       <div style="--i:1"><b>803</b><span>for v0.3.0 alone, our most downloaded release</span></div>
@@ -222,30 +240,10 @@
     <p class="lede">Nobody writes a wrap about the bump that closes a CVE. We should.</p>
   </div>
 
-  <!-- v0.5.0 is written as already released. Still to fill in once real data exists: exact release date,
-       v0.5.0 downloads on the Reach slide, and a refresh of commits, PRs and files. -->
-  <div class="slide blue">
-    <p class="eyebrow">09 &middot; Just shipped</p>
-    <p class="big">v0.5.0 is<br>here.</p>
-    <p class="lede">Our ninth stable release, shipped in December 2026. Here is what it brings:</p>
-    <div class="grid3">
-      <div class="card" style="--i:0"><h3>Auth</h3><div class="d">Service API authentication</div><p>Every service API asks for a bearer token issued by the catalog.</p></div>
-      <div class="card" style="--i:1"><h3>Models</h3><div class="d">Model management</div><p>Deploy local models or register watsonx and remote vLLM models, through the API, UI and CLI.</p></div>
-      <div class="card" style="--i:2"><h3>Forecast</h3><div class="d">Forecast service</div><p>Trains time-series models on your data and serves predictions from them.</p></div>
-    </div>
-    <div class="chips">
-      <span class="chip inv" style="--i:3">Db2 for i connector</span>
-      <span class="chip inv" style="--i:4">Data source rules per service</span>
-      <span class="chip inv" style="--i:5">Model profiles</span>
-      <span class="chip inv" style="--i:6">Secure worker communication</span>
-    </div>
-    <p class="small">Highlights come from the v0.5.0 release notes in <code>CHANGELOG/v0.5.0.md</code>.</p>
-  </div>
-
   <div class="slide dark">
     <p class="eyebrow">That's a wrap</p>
     <p class="big">Thank you,<br><span class="accent">team.</span></p>
-    <p class="lede">Nine stable releases, seven services and a new name. See you in year two.</p>
+    <p class="lede">From v0.1.0 to v0.5.0, seven services and a new name. See you in year two.</p>
   </div>
 
   <footer>Made with IBM Bob &middot; Source: git history, CHANGELOG/ and the public GitHub API, 11 Oct 2025 to 18 Dec 2026</footer>
