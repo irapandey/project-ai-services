@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Services Wrapped</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#ffffff;color:#1f2328;font-family:-apple-system,"Segoe UI",system-ui,sans-serif;font-size:15px;line-height:1.6}
+  .wrap{max-width:760px;margin:0 auto;padding:24px;overflow-x:hidden}
+  .slide{border-radius:14px;padding:44px 40px;margin:0 0 16px;min-height:340px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+  .dark{background:#1f2328;color:#ffffff}
+  .blue{background:#3b82d4;color:#ffffff}
+  .purple{background:#7c5cd8;color:#ffffff}
+  .light{background:#f7f8fa;color:#1f2328;border:1px solid #e5e7eb}
+  .white{background:#ffffff;color:#1f2328;border:2px solid #1f2328}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin:0 0 14px;font-weight:600}
+  .huge{font-size:104px;line-height:.95;font-weight:800;letter-spacing:-.04em;margin:0}
+  .big{font-size:56px;line-height:1.02;font-weight:800;letter-spacing:-.03em;margin:0}
+  .mid{font-size:28px;line-height:1.2;font-weight:700;margin:0}
+  .lede{font-size:18px;margin:16px 0 0;max-width:560px}
+  .small{font-size:13px;opacity:.8;margin:18px 0 0}
+  .cover .big{font-size:76px}
+  .accent{color:#3b82d4}
+  .dark .accent{color:#66a9f0}
+  .chart{display:flex;align-items:flex-end;gap:6px;height:190px;margin:26px 0 6px}
+  .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+  .col i{display:block;width:100%;background:rgba(255,255,255,.45);border-radius:3px 3px 0 0;transform-origin:bottom}
+  .col.peak i{background:#ffffff}
+  .col u{font-size:10px;text-decoration:none;margin-top:6px;opacity:.85}
+  .col s{font-size:11px;text-decoration:none;font-weight:700;margin-bottom:3px}
+  .days{display:flex;gap:8px;margin:26px 0 0;align-items:flex-end;height:150px}
+  .day{flex:1;text-align:center;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+  .day i{display:block;background:#1f2328;border-radius:3px 3px 0 0;transform-origin:bottom}
+  .day.win i{background:#3b82d4}
+  .day b{font-size:12px}
+  .day span{font-size:12px;color:#57606a}
+  .grid3{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+  .card{flex:1 1 190px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:16px}
+  .card h3{margin:0;font-size:30px;line-height:1.1}
+  .card .d{font-size:12px;opacity:.85;margin:2px 0 8px}
+  .card p{margin:0;font-size:13.5px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .chip{border:1.5px solid #1f2328;border-radius:999px;padding:5px 14px;font-weight:600;font-size:14px}
+  .chip.inv{background:#ffffff;color:#1f2328;border-color:#ffffff}
+  .stack{display:flex;gap:28px;flex-wrap:wrap;margin-top:24px}
+  .stack div{flex:1 1 150px}
+  .stack b{display:block;font-size:44px;line-height:1;font-weight:800;letter-spacing:-.03em}
+  .stack span{font-size:13px;opacity:.85}
+  .strike{position:relative;display:inline-block;opacity:.6}
+  .strike:after{content:"";position:absolute;left:0;right:0;top:54%;height:6px;background:currentColor;transform-origin:left}
+  footer{margin-top:28px;padding-top:12px;border-top:1px solid #e5e7eb;text-align:center;font-size:12px;color:#57606a}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:.92em}
+
+  @media (max-width:560px){
+    .slide{padding:32px 22px}
+    .huge{font-size:72px}
+    .big{font-size:38px}
+    .cover .big{font-size:48px}
+  }
+
+  /* Looping animations. Each cycle is 8s: play in during the first 15%, hold, fade out at the end.
+     A negative delay shifts the phase, so staggers survive every loop and the slide is
+     fully visible on first paint. */
+  @keyframes rise{0%{opacity:0;transform:translateY(40px)}15%,92%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-12px)}}
+  @keyframes pop{0%{opacity:0;transform:scale(.5)}12%{opacity:1;transform:scale(1.08)}18%,92%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.96)}}
+  @keyframes grow{0%{transform:scaleY(0)}18%,92%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+  @keyframes wipe{0%,12%{transform:scaleX(0)}28%,92%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+  @keyframes slideup{0%{opacity:0;transform:translateX(-30px)}15%,92%{opacity:1;transform:none}100%{opacity:0}}
+  @keyframes glow{0%,100%{opacity:1}50%{opacity:.4}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+  @media (prefers-reduced-motion:no-preference){
+    .slide > *{animation:rise 8s ease-out infinite;animation-delay:calc(var(--c,0) * .12s - 8s)}
+    .slide > *:nth-child(1){--c:0}
+    .slide > *:nth-child(2){--c:1}
+    .slide > *:nth-child(3){--c:2}
+    .slide > *:nth-child(4){--c:3}
+    .slide > *:nth-child(5){--c:4}
+    .slide > *:nth-child(6){--c:5}
+    .slide > .huge{animation-name:pop}
+    .slide .chart,.slide .days,.slide .grid3,.slide .chips,.slide .stack{animation:none;opacity:1}
+    .col i,.day i{animation:grow 8s cubic-bezier(.2,.8,.2,1) infinite;animation-delay:calc(var(--i,0) * .1s - 8s)}
+    .col.peak s{animation:glow 1.6s ease-in-out infinite}
+    .col.peak i{animation:grow 8s cubic-bezier(.2,.8,.2,1) infinite,glow 1.6s 1s ease-in-out infinite;animation-delay:calc(var(--i,0) * .1s - 8s),0s}
+    .card,.chip{animation:pop 8s ease-out infinite;animation-delay:calc(var(--i,0) * .15s - 8s)}
+    .stack > div{animation:slideup 8s ease-out infinite;animation-delay:calc(var(--i,0) * .2s - 8s)}
+    .strike:after{animation:wipe 8s ease-in-out infinite;animation-delay:-8s}
+    .cover .big{animation:rise 8s ease-out infinite,float 4s ease-in-out infinite;animation-delay:calc(1 * .12s - 8s),0s}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="slide dark cover">
+    <p class="eyebrow">Oct 2025 &mdash; Dec 2026</p>
+    <h1 class="big">AI Services<br><span class="accent">Wrapped.</span></h1>
+    <p class="lede">One year, one repo, one team. Here is what we built, when we built it, and how it was written down along the way.</p>
+  </div>
+
+  <div class="slide blue">
+    <p class="eyebrow">01 &middot; The big one</p>
+    <p class="huge">1,797</p>
+    <p class="mid">commits on <code>main</code>.</p>
+    <p class="lede">Across 2,088 tracked files, 679 of them Go. The repo has been through roughly 2,000 pull requests.</p>
+  </div>
+
+  <div class="slide purple">
+    <p class="eyebrow">02 &middot; Your year in rhythm</p>
+    <p class="big">June went <span style="text-decoration:underline">loud</span>.</p>
+    <p class="lede">248 commits in the month before v0.3.0. Three more months crossed 150: November 2025, September 2026 and December 2026 (so far).</p>
+    <div class="chart">
+      <div class="col"><s>50</s><i style="height:20%;--i:0"></i><u>O</u></div>
+      <div class="col"><s>171</s><i style="height:69%;--i:1"></i><u>N</u></div>
+      <div class="col"><s>62</s><i style="height:25%;--i:2"></i><u>D</u></div>
+      <div class="col"><s>40</s><i style="height:16%;--i:3"></i><u>J</u></div>
+      <div class="col"><s>81</s><i style="height:33%;--i:4"></i><u>F</u></div>
+      <div class="col"><s>163</s><i style="height:66%;--i:5"></i><u>M</u></div>
+      <div class="col"><s>84</s><i style="height:34%;--i:6"></i><u>A</u></div>
+      <div class="col"><s>112</s><i style="height:45%;--i:7"></i><u>M</u></div>
+      <div class="col peak"><s>248</s><i style="height:100%;--i:8"></i><u>J</u></div>
+      <div class="col"><s>69</s><i style="height:28%;--i:9"></i><u>J</u></div>
+      <div class="col"><s>148</s><i style="height:60%;--i:10"></i><u>A</u></div>
+      <div class="col"><s>200</s><i style="height:81%;--i:11"></i><u>S</u></div>
+      <div class="col"><s>81</s><i style="height:33%;--i:12"></i><u>O</u></div>
+      <div class="col"><s>132</s><i style="height:53%;--i:13"></i><u>N</u></div>
+      <div class="col"><s>156</s><i style="height:63%;--i:14"></i><u>D</u></div>
+    </div>
+    <p class="small">Oct 2025 to Dec 2026. Commits per month.</p>
+  </div>
+
+  <div class="slide light">
+    <p class="eyebrow">03 &middot; Habits</p>
+    <p class="big">Wednesday<br>is <span class="accent">our day.</span></p>
+    <p class="lede">402 commits landed on Wednesdays. Weekends: just 54 combined. Sensible.</p>
+    <div class="days">
+      <div class="day"><b>299</b><i style="height:74%;--i:0"></i><span>Mon</span></div>
+      <div class="day"><b>359</b><i style="height:89%;--i:1"></i><span>Tue</span></div>
+      <div class="day win"><b>402</b><i style="height:100%;--i:2"></i><span>Wed</span></div>
+      <div class="day"><b>352</b><i style="height:88%;--i:3"></i><span>Thu</span></div>
+      <div class="day"><b>331</b><i style="height:82%;--i:4"></i><span>Fri</span></div>
+      <div class="day"><b>41</b><i style="height:10%;--i:5"></i><span>Sat</span></div>
+      <div class="day"><b>13</b><i style="height:4%;--i:6"></i><span>Sun</span></div>
+    </div>
+    <p class="small" style="color:#57606a">Busiest single day: 11 September 2026, 22 commits. Busiest hours of the day: 11:00, 17:00 and 14:00.</p>
+  </div>
+
+  <div class="slide dark">
+    <p class="eyebrow">04 &middot; Three releases</p>
+    <p class="big">From <span class="accent">zero</span> to<br>seven services.</p>
+    <div class="grid3">
+      <div class="card" style="--i:0"><h3>v0.2.0</h3><div class="d">31 March 2026</div><p>OpenShift runtime, async digitization, summarization, multi-language Q&amp;A.</p></div>
+      <div class="card" style="--i:1"><h3>v0.3.0</h3><div class="d">30 June 2026</div><p>The UI, conversational RAG, similarity search, HTTPS on Podman, PostgreSQL.</p></div>
+      <div class="card" style="--i:2"><h3>v0.4.0</h3><div class="d">1 October 2026</div><p>Translate, Extract, connectors, remote workers, BYOS, MCP sidecar, Japanese.</p></div>
+    </div>
+    <div class="chips">
+      <span class="chip inv" style="--i:3">chatbot</span>
+      <span class="chip inv" style="--i:4">digitize</span>
+      <span class="chip inv" style="--i:5">extract</span>
+      <span class="chip inv" style="--i:6">forecast</span>
+      <span class="chip inv" style="--i:7">similarity</span>
+      <span class="chip inv" style="--i:8">summarize</span>
+      <span class="chip inv" style="--i:9">translate</span>
+    </div>
+    <p class="small">33 tags in total, including every release candidate.</p>
+  </div>
+
+  <div class="slide blue">
+    <p class="eyebrow">05 &middot; Plot twist</p>
+    <p class="big"><span class="strike">AI Services</span><br>AI Launchpad.</p>
+    <p class="lede">On 20 November 2026 the product got a new name (#1603). The repo kept its old one. The docs did not.</p>
+  </div>
+
+  <div class="slide white">
+    <p class="eyebrow">06 &middot; Behind the scenes</p>
+    <p class="big">The story, <span class="accent">written down.</span></p>
+    <p class="lede">Documentation started in the first month and never stopped.</p>
+    <div class="stack">
+      <div style="--i:0"><b>164</b><span>commits to docs, README and release notes</span></div>
+      <div style="--i:1"><b>59</b><span>Markdown files under <code>docs/</code></span></div>
+      <div style="--i:2"><b>25</b><span>design proposals, from HTTPS to MCP sidecar</span></div>
+    </div>
+    <div class="chips">
+      <span class="chip" style="--i:3">MkDocs site</span>
+      <span class="chip" style="--i:4">Air-gapped tutorial</span>
+      <span class="chip" style="--i:5">RAG setup guide</span>
+      <span class="chip" style="--i:6">Tilt dev guides</span>
+      <span class="chip" style="--i:7">BYOS guide</span>
+      <span class="chip" style="--i:8">Release notes x3</span>
+    </div>
+    <p class="small" style="color:#57606a">First docs commit after the initial import: 6 November 2025. Busiest docs month: November 2026, 28 commits.</p>
+  </div>
+
+  <div class="slide purple">
+    <p class="eyebrow">07 &middot; Housekeeping, quietly</p>
+    <p class="big">The unglamorous<br>wins.</p>
+    <div class="stack">
+      <div style="--i:0"><b>~390</b><span>commit messages that mention a fix</span></div>
+      <div style="--i:1"><b>148</b><span>dependency bumps and CVE patches</span></div>
+      <div style="--i:2"><b>104</b><span>conventional <code>feat</code> commits</span></div>
+    </div>
+    <p class="lede">Nobody writes a wrap about the bump that closes a CVE. We should.</p>
+  </div>
+
+  <div class="slide dark">
+    <p class="eyebrow">That's a wrap</p>
+    <p class="big">Thank you,<br><span class="accent">team.</span></p>
+    <p class="lede">Three releases, seven services and a new name. See you in year two.</p>
+  </div>
+
+  <footer>Made with IBM Bob &middot; Source: git history and CHANGELOG/ in this repository, 11 Oct 2025 to 18 Dec 2026</footer>
+</div>
+</body>
+</html>
