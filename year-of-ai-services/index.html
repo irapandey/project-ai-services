@@ -101,9 +101,9 @@
 
   <div class="slide blue">
     <p class="eyebrow">01 &middot; The big one</p>
-    <p class="huge">1,798</p>
+    <p class="huge">1,802</p>
     <p class="mid">commits on <code>main</code>.</p>
-    <p class="lede">Across 2,088 tracked files, 679 of them Go. 1,763 pull requests merged along the way.</p>
+    <p class="lede">Across 2,090 tracked files, 679 of them Go. 1,767 pull requests merged along the way.</p>
   </div>
 
   <div class="slide purple">
@@ -125,7 +125,7 @@
       <div class="col"><s>200</s><i style="height:81%;--i:11"></i><u>S</u></div>
       <div class="col"><s>81</s><i style="height:33%;--i:12"></i><u>O</u></div>
       <div class="col"><s>132</s><i style="height:53%;--i:13"></i><u>N</u></div>
-      <div class="col"><s>157</s><i style="height:63%;--i:14"></i><u>D</u></div>
+      <div class="col"><s>161</s><i style="height:65%;--i:14"></i><u>D</u></div>
     </div>
     <p class="small">Oct 2025 to Dec 2026. Commits per month.</p>
   </div>
@@ -139,7 +139,7 @@
       <div class="day"><b>359</b><i style="height:89%;--i:1"></i><span>Tue</span></div>
       <div class="day win"><b>402</b><i style="height:100%;--i:2"></i><span>Wed</span></div>
       <div class="day"><b>352</b><i style="height:88%;--i:3"></i><span>Thu</span></div>
-      <div class="day"><b>331</b><i style="height:82%;--i:4"></i><span>Fri</span></div>
+      <div class="day"><b>336</b><i style="height:84%;--i:4"></i><span>Fri</span></div>
       <div class="day"><b>41</b><i style="height:10%;--i:5"></i><span>Sat</span></div>
       <div class="day"><b>13</b><i style="height:4%;--i:6"></i><span>Sun</span></div>
     </div>
@@ -164,7 +164,7 @@
       <span class="chip inv" style="--i:8">summarize</span>
       <span class="chip inv" style="--i:9">translate</span>
     </div>
-    <p class="small">Alphas and release candidates are left out. v0.5.0 is already in release candidates.</p>
+    <p class="small">Alphas and release candidates are left out. v0.5.0 is next, see below.</p>
   </div>
 
   <div class="slide dark">
@@ -172,14 +172,14 @@
     <p class="big">People <span class="accent">pulled it.</span></p>
     <p class="lede">Downloads of release files, such as the <code>ai-services</code> CLI, across the eight stable releases, v0.1.0 to v0.4.1.</p>
     <div class="stack">
-      <div style="--i:0"><b>1,660</b><span>release file downloads</span></div>
+      <div style="--i:0"><b>1,661</b><span>release file downloads</span></div>
       <div style="--i:1"><b>803</b><span>for v0.3.0 alone, our most downloaded release</span></div>
       <div style="--i:2"><b>731</b><span>of those were the Linux ppc64le CLI</span></div>
     </div>
     <div class="chips">
       <span class="chip inv" style="--i:3">61 stars</span>
       <span class="chip inv" style="--i:4">58 forks</span>
-      <span class="chip inv" style="--i:5">1,763 merged PRs</span>
+      <span class="chip inv" style="--i:5">1,767 merged PRs</span>
       <span class="chip inv" style="--i:6">20 of 26 issues closed</span>
     </div>
     <p class="small">From the public GitHub API on 18 December 2026. Container image pulls come from the registry and are not counted here.</p>
@@ -196,7 +196,7 @@
     <p class="big">The story, <span class="accent">written down.</span></p>
     <p class="lede">Documentation started in the first month and never stopped.</p>
     <div class="stack">
-      <div style="--i:0"><b>164</b><span>commits to docs, README and release notes</span></div>
+      <div style="--i:0"><b>165</b><span>commits to docs, README and release notes</span></div>
       <div style="--i:1"><b>59</b><span>Markdown files under <code>docs/</code></span></div>
       <div style="--i:2"><b>25</b><span>design proposals, from HTTPS to MCP sidecar</span></div>
     </div>
@@ -215,11 +215,32 @@
     <p class="eyebrow">08 &middot; Housekeeping, quietly</p>
     <p class="big">The unglamorous<br>wins.</p>
     <div class="stack">
-      <div style="--i:0"><b>~390</b><span>commit messages that mention a fix</span></div>
-      <div style="--i:1"><b>148</b><span>dependency bumps and CVE patches</span></div>
+      <div style="--i:0"><b>~393</b><span>commit messages that mention a fix</span></div>
+      <div style="--i:1"><b>149</b><span>dependency bumps and CVE patches</span></div>
       <div style="--i:2"><b>104</b><span>conventional <code>feat</code> commits</span></div>
     </div>
     <p class="lede">Nobody writes a wrap about the bump that closes a CVE. We should.</p>
+  </div>
+
+  <!-- v0.5.0 PLACEHOLDER. When v0.5.0 ships: set the eyebrow/lede below to "Shipped", add the release date,
+       add its download count to the Reach slide, and change "Eight stable releases" to "Nine" in slides 04 and the closing slide.
+       Re-run the numbers: git rev-list --count upstream/main, the GitHub releases API, and merged PRs. -->
+  <div class="slide blue">
+    <p class="eyebrow">09 &middot; Up next</p>
+    <p class="big">v0.5.0 is<br>on its way.</p>
+    <p class="lede">Release candidate 4 is out. The final release date is still to be announced.</p>
+    <div class="grid3">
+      <div class="card" style="--i:0"><h3>Auth</h3><div class="d">Service API authentication</div><p>Every service API asks for a bearer token issued by the catalog.</p></div>
+      <div class="card" style="--i:1"><h3>Models</h3><div class="d">Model management</div><p>Deploy local models or register watsonx and remote vLLM models, through the API, UI and CLI.</p></div>
+      <div class="card" style="--i:2"><h3>Forecast</h3><div class="d">Forecast service</div><p>Trains time-series models on your data and serves predictions from them.</p></div>
+    </div>
+    <div class="chips">
+      <span class="chip inv" style="--i:3">Db2 for i connector</span>
+      <span class="chip inv" style="--i:4">Data source rules per service</span>
+      <span class="chip inv" style="--i:5">Model profiles</span>
+      <span class="chip inv" style="--i:6">Secure worker communication</span>
+    </div>
+    <p class="small">Highlights come from the draft release notes and may change before release. Release date: to be announced.</p>
   </div>
 
   <div class="slide dark">
